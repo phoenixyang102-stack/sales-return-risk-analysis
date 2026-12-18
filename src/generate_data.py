@@ -1,6 +1,14 @@
+from pathlib import Path
 import sqlite3
 import numpy as np
 import pandas as pd
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = DATA_DIR / "sales.db"
+SAMPLE_CSV_PATH = DATA_DIR / "sales_sample_top20.csv"
 
 # 設定隨機種子，確保每次產生的資料一致、可重現
 rng = np.random.default_rng(42)
@@ -86,13 +94,13 @@ df_promo = pd.DataFrame(
     columns=["promo_id", "promo_name", "start_date", "end_date", "discount_rate"],
 )
 
-# 5. 寫入 SQLite 資料庫 (sales.db) 與匯出 CSV 檢視檔
-conn = sqlite3.connect("sales.db")
+# 5. 寫入 SQLite 資料庫 (data/sales.db) 與匯出 CSV 檢視檔 (data/sales_sample_top20.csv)
+conn = sqlite3.connect(DB_PATH)
 df_sales.to_sql("sales_orders", conn, if_exists="replace", index=False)
 df_promo.to_sql("promotions", conn, if_exists="replace", index=False)
 conn.close()
 
-df_sales.head(20).to_csv("sales_sample_top20.csv", index=False, encoding="utf-8-sig")
+df_sales.head(20).to_csv(SAMPLE_CSV_PATH, index=False, encoding="utf-8-sig")
 
-print("完成！已建立 sales.db（包含 sales_orders 與 promotions 兩張表）及 sales_sample_top20.csv")
+print(f"完成！已建立 {DB_PATH}（包含 sales_orders 與 promotions 兩張表）及 {SAMPLE_CSV_PATH}")
 print("總筆數：", len(df_sales), "｜退貨筆數：", df_sales["is_returned"].sum())
