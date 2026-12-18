@@ -1,6 +1,10 @@
 import sqlite3
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+db_path = BASE_DIR / "data" / "sales.db"
+out_csv = BASE_DIR / "data" / "return_summary_with_alert.csv"
+
 # 1. 連線 SQLite 並讀取訂單（順便帶出是否落在促銷檔期）
 conn = sqlite3.connect("sales.db")
 
@@ -69,7 +73,7 @@ print(
 )
 
 # 5. 匯出摘要表，方便 Day 6-8 畫圖或整理 GitHub 作品
-df_summary.to_csv("return_summary_with_alert.csv", index=False, encoding="utf-8-sig")
+df_summary.to_csv(out_csv, index=False, encoding="utf-8-sig")
 print("\n已輸出摘要檔：return_summary_with_alert.csv")
 
 df_jul = df_summary[
