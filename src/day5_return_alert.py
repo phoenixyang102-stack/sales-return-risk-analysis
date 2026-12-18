@@ -1,9 +1,12 @@
+from pathlib import Path
 import sqlite3
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 db_path = BASE_DIR / "data" / "sales.db"
 out_csv = BASE_DIR / "data" / "return_summary_with_alert.csv"
+
+conn = sqlite3.connect(db_path)
 
 # 1. 連線 SQLite 並讀取訂單（順便帶出是否落在促銷檔期）
 conn = sqlite3.connect("sales.db")
