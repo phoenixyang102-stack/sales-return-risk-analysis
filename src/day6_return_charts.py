@@ -1,8 +1,13 @@
+from pathlib import Path
 import pandas as pd
 import plotly.express as px
 
-# 1. 讀取 Day 5 產出的預警摘要檔
-df = pd.read_csv("return_summary_with_alert.csv", encoding="utf-8-sig")
+BASE_DIR = Path(__file__).resolve().parent.parent
+csv_path = BASE_DIR / "data" / "return_summary_with_alert.csv"
+out_dir = BASE_DIR / "outputs"
+out_dir.mkdir(exist_ok=True)
+
+df = pd.read_csv(csv_path, encoding="utf-8-sig")
 
 # ---------------------------------------------------------
 # 圖表 1：各產品線「月度加權退貨率」趨勢圖
@@ -97,8 +102,8 @@ fig_bubble = px.scatter(
     },
     template="plotly_white",
 )
-fig_bubble.update_layout(xaxis_title="退貨率 (%)", yaxis_title="退貨營收損失")
-fig_bubble.write_html("chart2_risk_matrix.html")
+fig_trend.write_html(out_dir / "chart1_return_trend.html")
+fig_bubble.write_html(out_dir / "chart2_risk_matrix.html")
 
 print("已完成兩張互動圖表輸出：")
 print("1. chart1_return_trend.html（月度退貨率趨勢）")
