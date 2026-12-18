@@ -1,3 +1,4 @@
+from pathlib import Path
 import sqlite3
 import pandas as pd
 
@@ -6,8 +7,7 @@ DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = DATA_DIR / "sales.db"
-
-conn = sqlite3.connect("sales.db")
+conn = sqlite3.connect(DB_PATH)
 
 # ---------------------------------------------------------
 # 查詢 1：各產品線的「總營收、總毛利、毛利率」表現
